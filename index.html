@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FocusFlow Pomodoro Timer</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="description" content="A calm, offline Pomodoro timer with presets, gentle alerts and daily focus stats. No account, no tracking.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="logo" aria-hidden="true">FF</span><div><strong>FocusFlow</strong><small>by MoZa Creator</small></div></div>
+  <span class="badge">Offline · No tracking</span>
+</header>
+
+<main class="layout">
+  <section class="stage card" aria-labelledby="appTitle">
+    <h1 id="appTitle" class="sr-only">FocusFlow Pomodoro Timer</h1>
+    <div class="tabs" role="tablist" aria-label="Timer mode">
+      <button type="button" role="tab" data-mode="focus" aria-selected="true">Focus</button>
+      <button type="button" role="tab" data-mode="short" aria-selected="false">Short break</button>
+      <button type="button" role="tab" data-mode="long" aria-selected="false">Long break</button>
+    </div>
+
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 240 240" role="img" aria-label="Timer progress">
+        <circle class="ring-track" cx="120" cy="120" r="104"></circle>
+        <circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="104"></circle>
+      </svg>
+      <div class="ring-center">
+        <div id="timeDisplay" class="time">25:00</div>
+        <div id="sessionLabel" class="session">Ready when you are</div>
+      </div>
+    </div>
+
+    <label class="task-label">
+      <span>Current task</span>
+      <input id="taskInput" type="text" maxlength="60" placeholder="e.g. Write launch notes" autocomplete="off">
+    </label>
+
+    <div class="controls">
+      <button id="primaryBtn" class="primary" type="button">Start</button>
+      <button id="resetBtn" class="ghost" type="button">Reset</button>
+      <button id="skipBtn" class="ghost" type="button">Skip</button>
+    </div>
+    <p id="statusText" class="status" role="status" aria-live="polite">Pick a preset or press Start. Press Space to pause or resume.</p>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <h2>Presets</h2>
+      <div class="presets">
+        <button type="button" data-preset="15">15 min sprint</button>
+        <button type="button" data-preset="25">25 min classic</button>
+        <button type="button" data-preset="50">50 min deep work</button>
+      </div>
+      <details class="settings">
+        <summary>Timer settings</summary>
+        <label>Focus minutes <input id="focusMin" type="number" min="1" max="180" step="1"></label>
+        <label>Short break minutes <input id="shortMin" type="number" min="1" max="60" step="1"></label>
+        <label>Long break minutes <input id="longMin" type="number" min="1" max="90" step="1"></label>
+        <label>Focus sessions before a long break <input id="cycleCount" type="number" min="1" max="12" step="1"></label>
+        <label class="check"><input id="soundToggle" type="checkbox"> Gentle sound when a session ends</label>
+        <label class="check"><input id="notifyToggle" type="checkbox"> Browser notification when a session ends</label>
+      </details>
+    </section>
+
+    <section class="card stats-card" aria-labelledby="statsTitle">
+      <div class="stats-head"><h2 id="statsTitle">Today</h2><button id="clearStatsBtn" class="linklike" type="button">Clear</button></div>
+      <div class="stats-grid">
+        <div><strong id="statSessions">0</strong><span>Focus sessions</span></div>
+        <div><strong id="statMinutes">0</strong><span>Focus minutes</span></div>
+        <div><strong id="statCycles">0</strong><span>Completed cycles</span></div>
+      </div>
+      <p class="muted">Stats and settings are stored only on this device.</p>
+    </section>
+  </aside>
+</main>
+
+<footer class="footer">FocusFlow works offline and collects no personal data.</footer>
+<script src="app.js"></script>
+</body>
+</html>
